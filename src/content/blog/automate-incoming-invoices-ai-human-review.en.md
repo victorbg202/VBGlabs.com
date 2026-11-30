@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "incoming-invoice-ai-automation-human-review"
 category: "AI automation"
 date: 2026-11-02
-relatedSlugs: ["ai-or-rules-automation-decision-matrix", "one-page-process-template-before-automation", "manual-task-cost-automation-calculator", "spain-b2b-e-invoicing-verifactu-new-dates"]
+relatedSlugs: ["ai-or-rules-automation-decision-matrix", "one-page-process-template-before-automation", "manual-task-cost-automation-calculator", "spain-b2b-e-invoicing-verifactu-new-dates", "ai-document-data-extraction-small-business-guide"]
 ---
 
 Automating incoming invoices with AI does not mean letting a model decide what should be paid. It means turning variable documents — PDFs, images or invoices attached to email — into structured data, checking that data with rules and involving a person only when judgement is needed. The sensible goal is a more orderly, traceable workflow, not a promise of full autonomy.

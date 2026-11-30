@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "incoming-invoice-ai-automation-human-review"
 category: "Automatització amb IA"
 date: 2026-11-02
-relatedSlugs: ["ia-o-regles-matriu-decidir-automatitzacio", "fitxa-proces-una-pagina-abans-automatitzar", "calcular-cost-tasca-manual-automatitzar", "factura-electronica-b2b-verifactu-noves-dates"]
+relatedSlugs: ["ia-o-regles-matriu-decidir-automatitzacio", "fitxa-proces-una-pagina-abans-automatitzar", "calcular-cost-tasca-manual-automatitzar", "factura-electronica-b2b-verifactu-noves-dates", "extraccio-dades-documents-ia-guia-pimes"]
 ---
 
 Automatitzar factures rebudes amb IA no consisteix a deixar que un model decideixi què s'ha de pagar. Consisteix a convertir documents variables —PDF, imatge o factura adjunta a un correu— en dades estructurades, comprovar-les amb regles i portar a una persona només els casos que necessiten criteri. El resultat que cal buscar és un circuit més ordenat i traçable, no una promesa d'autonomia total.

@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "incoming-invoice-ai-automation-human-review"
 category: "Automatización con IA"
 date: 2026-11-02
-relatedSlugs: ["ia-o-reglas-matriz-decidir-automatizacion", "ficha-proceso-una-pagina-antes-automatizar", "calcular-coste-tarea-manual-automatizar", "factura-electronica-b2b-verifactu-nuevas-fechas"]
+relatedSlugs: ["ia-o-reglas-matriz-decidir-automatizacion", "ficha-proceso-una-pagina-antes-automatizar", "calcular-coste-tarea-manual-automatizar", "factura-electronica-b2b-verifactu-nuevas-fechas", "extraccion-datos-documentos-ia-guia-pymes"]
 ---
 
 Automatizar facturas recibidas con IA no significa dejar que un modelo decida qué debe pagarse. Significa convertir documentos variables —PDF, imágenes o facturas adjuntas a un correo— en datos estructurados, comprobarlos con reglas y llevar a una persona únicamente los casos que necesitan criterio. El objetivo razonable es un circuito más ordenado y trazable, no una promesa de autonomía total.
