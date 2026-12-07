@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="ca"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0b0b"><script>(function(){const measurementId = "G-6D4DW5CPW9";
+const consentKey = "vbg-cookie-consent";
+const consentVersion = 1;
+const consentMaxAgeMs = 63072000000;
+
+      (() => {
+        const disableKey = `ga-disable-${measurementId}`;
+        let tagLoaded = false;
+        let analyticsGranted = false;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () {
+          window.dataLayer.push(arguments);
+        };
+
+        // Consent Mode v2 defaults. Advertising storage and signals remain
+        // disabled because VBG Labs currently uses Analytics only.
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          functionality_storage: 'denied',
+          personalization_storage: 'denied',
+          security_storage: 'granted',
+          wait_for_update: 500,
+        });
+        window.gtag('set', 'ads_data_redaction', true);
+        window[disableKey] = true;
+
+        function readConsent() {
+          try {
+            const raw = localStorage.getItem(consentKey);
+            if (!raw) return null;
+
+            const consent = JSON.parse(raw);
+            const validDecision = consent.analytics === 'granted' || consent.analytics === 'denied';
+            const validVersion = consent.version === consentVersion;
+            const validDate = Number.isFinite(consent.updatedAt) && Date.now() - consent.updatedAt <= consentMaxAgeMs;
+
+            if (!validDecision || !validVersion || !validDate) {
+              localStorage.removeItem(consentKey);
+              return null;
+            }
+
+            return consent.analytics;
+          } catch {
+            return null;
+          }
+        }
+
+        function injectTag() {
+          if (tagLoaded) return;
+          tagLoaded = true;
+
+          window.gtag('js', new Date());
+          window.gtag('config', measurementId, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            cookie_domain: 'auto',
+            send_page_view: true,
+          });
+
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+          script.dataset.vbgAnalytics = 'ga4';
+          document.head.appendChild(script);
+        }
+
+        function grantAnalytics() {
+          analyticsGranted = true;
+          window[disableKey] = false;
+          window.gtag('consent', 'update', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+          injectTag();
+        }
+
+        function clearAnalyticsCookies() {
+          const names = document.cookie
+            .split(';')
+            .map((part) => part.split('=')[0].trim())
+            .filter((name) => name === '_ga' || name.startsWith('_ga_'));
+          const rootDomain = location.hostname.replace(/^www\./, '');
+          const domains = ['', location.hostname, `.${rootDomain}`];
+
+          for (const name of names) {
+            for (const domain of domains) {
+              const domainPart = domain ? ` Domain=${domain};` : '';
+              document.cookie = `${name}=; Max-Age=0; Path=/;${domainPart} SameSite=Lax`;
+            }
+          }
+        }
+
+        function denyAnalytics() {
+          analyticsGranted = false;
+          window.gtag('consent', 'update', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+          window[disableKey] = true;
+          clearAnalyticsCookies();
+        }
+
+        window.vbgTrackEvent = function (eventName, parameters = {}) {
+          if (!analyticsGranted || typeof eventName !== 'string' || !eventName) return;
+          window.gtag('event', eventName, parameters);
+        };
+
+        window.addEventListener('vbg:consent-change', (event) => {
+          if (event.detail?.analytics === true) grantAnalytics();
+          else denyAnalytics();
+        });
+
+        if (readConsent() === 'granted') grantAnalytics();
+        else denyAnalytics();
+
+        function linkLocation(link) {
+          if (link.closest('#site-header, #mobile-menu')) return 'header';
+          if (link.closest('.hero, .page-hero')) return 'hero';
+          if (link.closest('.cta-band')) return 'cta_band';
+          if (link.closest('.plan')) return 'pricing';
+          if (link.closest('footer')) return 'footer';
+          return 'content';
+        }
+
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element)) return;
+          const calculatorCta=event.target.closest('[data-enquiry-cta]');
+          if(calculatorCta){
+            window.vbgTrackEvent('cta_click',{cta_location:'calculator',destination_path:location.pathname,page_language:document.documentElement.lang});
+            return;
+          }
+          const link = event.target.closest('a');
+          if (!(link instanceof HTMLAnchorElement)) return;
+
+          const destination = new URL(link.href, location.href);
+          const contactPaths = ['/contacte/', '/es/contacto/', '/en/contact/'];
+
+          if (destination.origin === location.origin && (contactPaths.includes(destination.pathname) || destination.hash === '#parlem')) {
+            window.vbgTrackEvent('cta_click', {
+              cta_location: linkLocation(link),
+              destination_path: destination.pathname,
+              page_language: document.documentElement.lang,
+            });
+          } else if (destination.protocol === 'mailto:' || destination.protocol === 'tel:') {
+            window.vbgTrackEvent('contact_click', {
+              contact_method: destination.protocol === 'mailto:' ? 'email' : 'phone',
+              link_location: linkLocation(link),
+              page_language: document.documentElement.lang,
+            });
+          }
+        });
+      })();
+    })();</script><title>Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control | VBG Labs</title> <meta name="description" content="Guia pràctica per saber si una automatització amb IA funciona: qualitat, errors crítics, abstenció, revisió humana, evidència, temps, cost i fiabilitat."> <meta name="robots" content="index, follow, max-image-preview:large"> <link rel="canonical" href="https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/"> <link rel="alternate" hreflang="en" href="https://vbglabs.com/en/blog/measure-ai-automation-quality-cost-metrics/"><link rel="alternate" hreflang="es" href="https://vbglabs.com/es/blog/medir-automatizacion-ia-metricas-calidad-coste/"><link rel="alternate" hreflang="ca" href="https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/"> <link rel="alternate" hreflang="x-default" href="https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/"> <meta property="og:type" content="article"> <meta property="og:url" content="https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/"> <meta property="og:site_name" content="VBG Labs"> <meta property="og:title" content="Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control | VBG Labs"> <meta property="og:description" content="Guia pràctica per saber si una automatització amb IA funciona: qualitat, errors crítics, abstenció, revisió humana, evidència, temps, cost i fiabilitat."> <meta property="og:image" content="https://vbglabs.com/og/og-ca.jpg"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta property="og:locale" content="ca_ES"> <meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="en_US"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control | VBG Labs"> <meta name="twitter:description" content="Guia pràctica per saber si una automatització amb IA funciona: qualitat, errors crítics, abstenció, revisió humana, evidència, temps, cost i fiabilitat."> <meta name="twitter:image" content="https://vbglabs.com/og/og-ca.jpg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://vbglabs.com/#organization","name":"VBG Labs","url":"https://vbglabs.com","logo":"https://vbglabs.com/brand/vbg-logo-black.png","email":"info@vbglabs.com","address":{"@type":"PostalAddress","addressLocality":"Almenar","addressRegion":"Lleida","postalCode":"25126","addressCountry":"ES"},"areaServed":["Almenar","Lleida","Catalunya","España"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://vbglabs.com/#website","url":"https://vbglabs.com","name":"VBG Labs","publisher":{"@id":"https://vbglabs.com/#organization"},"inLanguage":["ca","es","en"]}</script><style>.blog-card[data-astro-cid-vqljwchw]{color:inherit;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius-md);padding:var(--space-4);transition:transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);flex-direction:column;gap:.6rem;text-decoration:none;display:flex}.blog-card[data-astro-cid-vqljwchw]:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}.blog-card__category[data-astro-cid-vqljwchw]{font-family:var(--font-heading);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700}.blog-card[data-astro-cid-vqljwchw] h2[data-astro-cid-vqljwchw],.blog-card[data-astro-cid-vqljwchw] h3[data-astro-cid-vqljwchw]{font-size:var(--text-md)}.blog-card[data-astro-cid-vqljwchw] p[data-astro-cid-vqljwchw]{font-size:var(--text-sm);color:var(--muted);flex:1}.blog-card__meta[data-astro-cid-vqljwchw]{font-size:var(--text-xs);color:var(--muted);justify-content:space-between;align-items:center;margin-top:.3rem;display:flex}.blog-card__read[data-astro-cid-vqljwchw]{color:var(--red);font-weight:600}
+.breadcrumb[data-astro-cid-ezvlwyc3]{padding-block:var(--space-3)}.breadcrumb[data-astro-cid-ezvlwyc3] ol[data-astro-cid-ezvlwyc3]{font-size:var(--text-xs);color:var(--muted);flex-wrap:wrap;gap:.5em;margin:0;padding:0;list-style:none;display:flex}.breadcrumb[data-astro-cid-ezvlwyc3] li[data-astro-cid-ezvlwyc3]:not(:last-child):after{content:"/";color:var(--gray-300);margin-left:.5em}.breadcrumb[data-astro-cid-ezvlwyc3] a[data-astro-cid-ezvlwyc3]{color:var(--muted);text-decoration:none}.breadcrumb[data-astro-cid-ezvlwyc3] a[data-astro-cid-ezvlwyc3]:hover{color:var(--red);text-decoration:underline}.breadcrumb[data-astro-cid-ezvlwyc3] [data-astro-cid-ezvlwyc3][aria-current=page]{color:var(--ink-soft);font-weight:500}
+.cta-band[data-astro-cid-hwvj6ntz]{padding-block:var(--space-7);position:relative;overflow:clip}.cta-band--dark[data-astro-cid-hwvj6ntz]{background:var(--ink);color:var(--gray-300)}.cta-band--dark[data-astro-cid-hwvj6ntz] .eyebrow[data-astro-cid-hwvj6ntz]{color:var(--red-300)}.cta-band--red[data-astro-cid-hwvj6ntz]{background:linear-gradient(135deg, var(--red-600), var(--red-500));color:#fff0ef}.cta-band--red[data-astro-cid-hwvj6ntz] .eyebrow[data-astro-cid-hwvj6ntz]{color:#fff}.cta-band__inner[data-astro-cid-hwvj6ntz]{text-align:center;align-items:center;gap:var(--space-3);flex-direction:column;display:flex;position:relative}.cta-band[data-astro-cid-hwvj6ntz] h2[data-astro-cid-hwvj6ntz]{color:var(--white);font-size:var(--text-2xl);max-width:24ch}.cta-band[data-astro-cid-hwvj6ntz] .lede[data-astro-cid-hwvj6ntz]{color:inherit;opacity:.85;max-width:48ch}.cta-band__actions[data-astro-cid-hwvj6ntz]{justify-content:center;gap:var(--space-2);margin-top:var(--space-2);flex-wrap:wrap;display:flex}.cta-band--red[data-astro-cid-hwvj6ntz] .btn-primary[data-astro-cid-hwvj6ntz]{background:var(--ink);border-color:var(--ink)}.cta-band--red[data-astro-cid-hwvj6ntz] .btn-primary[data-astro-cid-hwvj6ntz]:hover{background:var(--gray-800)}.cta-band--red[data-astro-cid-hwvj6ntz] .btn-outline[data-astro-cid-hwvj6ntz]{color:#fff;border-color:#ffffff80}.cta-band--red[data-astro-cid-hwvj6ntz] .btn-outline[data-astro-cid-hwvj6ntz]:hover{border-color:#fff}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.Dpt6J_U_.css"><style>.solution-catalog[data-astro-cid-azbw6ygn]{scroll-margin-top:100px}.catalog-intro[data-astro-cid-azbw6ygn]{max-width:760px;margin-bottom:var(--space-5)}.catalog-intro[data-astro-cid-azbw6ygn] h2[data-astro-cid-azbw6ygn]{font-size:var(--text-2xl);margin:var(--space-2) 0;text-wrap:balance}.solution-grid[data-astro-cid-azbw6ygn]{gap:var(--space-3);grid-template-columns:minmax(0,1fr);display:grid}.solution-card[data-astro-cid-azbw6ygn]{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);min-width:0;padding:var(--space-4);flex-direction:column;align-items:flex-start;display:flex}.solution-card[data-astro-cid-azbw6ygn] h3[data-astro-cid-azbw6ygn]{font-size:var(--text-lg);margin-bottom:var(--space-2);overflow-wrap:break-word;line-height:1.3}.solution-card[data-astro-cid-azbw6ygn] h3[data-astro-cid-azbw6ygn] a[data-astro-cid-azbw6ygn]{color:var(--ink);text-decoration:none}.solution-card[data-astro-cid-azbw6ygn] h3[data-astro-cid-azbw6ygn] a[data-astro-cid-azbw6ygn]:hover{color:var(--red);text-decoration:underline}.solution-card[data-astro-cid-azbw6ygn]>p[data-astro-cid-azbw6ygn]{font-size:var(--text-sm);color:var(--ink-soft)}.solution-card[data-astro-cid-azbw6ygn] .solution-card__price[data-astro-cid-azbw6ygn]{padding-top:var(--space-3);color:var(--ink);margin-top:auto;font-weight:600}.solution-card__link[data-astro-cid-azbw6ygn]{margin-top:var(--space-3);color:var(--red);font-weight:600;font-size:var(--text-sm)}@media (width>=700px){.solution-grid[data-astro-cid-azbw6ygn]{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (width>=1080px){.solution-grid[data-astro-cid-azbw6ygn]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.post[data-astro-cid-cgze3hqb]{padding-block:var(--space-4) var(--space-7)}.narrow[data-astro-cid-cgze3hqb]{max-width:720px}.post__category[data-astro-cid-cgze3hqb]{font-family:var(--font-heading);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-top:var(--space-2);font-weight:700;display:inline-block}.post[data-astro-cid-cgze3hqb] h1[data-astro-cid-cgze3hqb]{font-size:var(--text-3xl);margin-block:var(--space-2)}.post__meta[data-astro-cid-cgze3hqb]{font-size:var(--text-sm);color:var(--muted);margin-bottom:var(--space-5);gap:.5em;display:flex}.prose[data-astro-cid-cgze3hqb]{font-size:var(--text-md);color:var(--ink-soft);line-height:var(--leading-relaxed)}.prose[data-astro-cid-cgze3hqb] h2{font-size:var(--text-xl);margin-top:var(--space-6);margin-bottom:var(--space-2)}.prose[data-astro-cid-cgze3hqb] h3{font-size:var(--text-lg);margin-top:var(--space-5);margin-bottom:.6rem}.prose[data-astro-cid-cgze3hqb] p{max-width:none;margin-bottom:1.2em}.prose[data-astro-cid-cgze3hqb] ul,.prose[data-astro-cid-cgze3hqb] ol{margin-bottom:1.2em;padding-left:1.4em}.prose[data-astro-cid-cgze3hqb] li{margin-bottom:.5em}.prose[data-astro-cid-cgze3hqb] strong{color:var(--ink)}.prose[data-astro-cid-cgze3hqb] a{color:var(--red);text-decoration-thickness:1.5px}.prose[data-astro-cid-cgze3hqb] blockquote{border-left:3px solid var(--red);padding-left:var(--space-3);margin:var(--space-4) 0;color:var(--ink);font-style:italic}.prose[data-astro-cid-cgze3hqb] code{background:var(--gray-100);font-family:var(--font-mono);border-radius:4px;padding:.15em .4em;font-size:.88em}.bg-alt[data-astro-cid-cgze3hqb]{background:var(--gray-50)}.related-title[data-astro-cid-cgze3hqb]{font-family:var(--font-heading);font-size:var(--text-lg);margin-bottom:var(--space-4)}.related-grid[data-astro-cid-cgze3hqb]{gap:var(--space-3);grid-template-columns:1fr;display:grid}@media (width>=640px){.related-grid[data-astro-cid-cgze3hqb]{grid-template-columns:1fr 1fr}}
+</style></head> <body> <a href="#main" class="skip-link">Anar al contingut</a> <header class="header" id="site-header" data-astro-cid-nen7h5rs> <div class="header__bar container" data-astro-cid-nen7h5rs> <a href="/" class="header__logo" data-astro-cid-nen7h5rs> <img src="/brand/vbg-isotype-black.webp" width="28" height="28" alt="" class="header__mark" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>VBG<em data-astro-cid-nen7h5rs>Labs</em></span> <span class="visually-hidden" data-astro-cid-nen7h5rs> — Inici</span> </a> <nav class="header__nav" aria-label="Menú" data-astro-cid-nen7h5rs> <ul class="header__links" data-astro-cid-nen7h5rs> <li class="header__dropdown" data-astro-cid-nen7h5rs> <button type="button" class="header__dropdown-btn" aria-expanded="false" aria-controls="services-menu" data-astro-cid-nen7h5rs> Serveis <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" data-astro-cid-nen7h5rs><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-nen7h5rs></path></svg> </button> <div class="header__dropdown-menu" id="services-menu" data-astro-cid-nen7h5rs> <a href="/serveis/" class="header__dropdown-all" data-astro-cid-nen7h5rs>Tots els serveis</a> <a href="/serveis/#solucions" data-astro-cid-nen7h5rs>Solucions d’IA i automatització</a> <a href="/serveis/#sectors" data-astro-cid-nen7h5rs>Per tipus de negoci</a> <a href="/automatitzacions/" data-astro-cid-nen7h5rs>Automatitzacions</a><a href="/consultoria/" data-astro-cid-nen7h5rs>Consultoria</a><a href="/formacio/" data-astro-cid-nen7h5rs>Formació</a> <a href="/vbg-facturacio/" data-astro-cid-nen7h5rs>VBG Facturació</a> </div> </li> <li data-astro-cid-nen7h5rs><a href="/vbg-facturacio/" data-astro-cid-nen7h5rs>VBG Facturació</a></li> <li data-astro-cid-nen7h5rs><a href="/postcraft/" data-astro-cid-nen7h5rs>Postcraft</a></li> <li data-astro-cid-nen7h5rs><a href="/blog/" data-astro-cid-nen7h5rs>Blog</a></li> <li data-astro-cid-nen7h5rs><a href="/sobre-vbglabs/" data-astro-cid-nen7h5rs>Sobre VBG Labs</a></li> </ul> </nav> <div class="header__actions" data-astro-cid-nen7h5rs> <label class="header__lang" data-astro-cid-nen7h5rs> <span class="visually-hidden" data-astro-cid-nen7h5rs>Idioma</span> <select id="lang-switch" data-alternates="[{&quot;locale&quot;:&quot;en&quot;,&quot;path&quot;:&quot;/en/blog/measure-ai-automation-quality-cost-metrics/&quot;},{&quot;locale&quot;:&quot;es&quot;,&quot;path&quot;:&quot;/es/blog/medir-automatizacion-ia-metricas-calidad-coste/&quot;},{&quot;locale&quot;:&quot;ca&quot;,&quot;path&quot;:&quot;/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/&quot;}]" data-astro-cid-nen7h5rs> <option value="/en/blog/measure-ai-automation-quality-cost-metrics/" data-astro-cid-nen7h5rs>EN</option><option value="/es/blog/medir-automatizacion-ia-metricas-calidad-coste/" data-astro-cid-nen7h5rs>ES</option><option value="/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/" selected data-astro-cid-nen7h5rs>CA</option> </select> </label> <a href="/contacte/" class="btn btn-primary header__cta" data-astro-cid-nen7h5rs>Parlem</a> <button type="button" class="header__burger" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs></span><span data-astro-cid-nen7h5rs></span><span data-astro-cid-nen7h5rs></span> </button> </div> </div> </header> <div class="mobile-menu" id="mobile-menu" inert data-astro-cid-nen7h5rs> <nav aria-label="Menú" class="mobile-menu__nav" data-astro-cid-nen7h5rs> <a href="/serveis/" class="mobile-menu__section" data-astro-cid-nen7h5rs>Tots els serveis</a> <a href="/serveis/#solucions" data-astro-cid-nen7h5rs>Solucions d’IA i automatització</a> <a href="/serveis/#sectors" data-astro-cid-nen7h5rs>Per tipus de negoci</a> <a href="/automatitzacions/" data-astro-cid-nen7h5rs>Automatitzacions</a><a href="/consultoria/" data-astro-cid-nen7h5rs>Consultoria</a><a href="/formacio/" data-astro-cid-nen7h5rs>Formació</a> <a href="/vbg-facturacio/" data-astro-cid-nen7h5rs>VBG Facturació</a> <a href="/postcraft/" data-astro-cid-nen7h5rs>Postcraft</a> <a href="/blog/" data-astro-cid-nen7h5rs>Blog</a> <a href="/sobre-vbglabs/" data-astro-cid-nen7h5rs>Sobre VBG Labs</a> <a href="/preguntes-frequents/" data-astro-cid-nen7h5rs>Preguntes freqüents</a> <a href="/contacte/" class="btn btn-primary mobile-menu__cta" data-astro-cid-nen7h5rs>Parlem</a> </nav> </div> <script type="module">var e=document.getElementById(`menu-toggle`),t=document.getElementById(`mobile-menu`),n=document.getElementById(`site-header`);if(e&&t){let n=()=>Array.from(t.querySelectorAll(`a[href], button:not([disabled])`)),r=()=>{t.removeAttribute(`inert`),t.classList.add(`is-open`),e.setAttribute(`aria-expanded`,`true`),document.body.style.overflow=`hidden`,n()[0]?.focus()},i=(n=!0)=>{t.classList.remove(`is-open`),e.setAttribute(`aria-expanded`,`false`),document.body.style.overflow=``,window.setTimeout(()=>t.setAttribute(`inert`,``),250),n&&e.focus()};e.addEventListener(`click`,()=>{e.getAttribute(`aria-expanded`)===`true`?i():r()}),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&i(!1)}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&i()}),t.addEventListener(`keydown`,e=>{if(e.key!==`Tab`)return;let t=n();if(t.length===0)return;let r=t[0],i=t[t.length-1];e.shiftKey&&document.activeElement===r?(e.preventDefault(),i.focus()):!e.shiftKey&&document.activeElement===i&&(e.preventDefault(),r.focus())})}document.querySelectorAll(`.header__dropdown`).forEach(e=>{let t=e.querySelector(`.header__dropdown-btn`),n=e.querySelector(`.header__dropdown-menu`);if(!t||!n)return;let r=!1,i=e=>t.setAttribute(`aria-expanded`,String(e)),a=()=>{r=!1,i(!1)},o=()=>Array.from(n.querySelectorAll(`a[href]`));e.addEventListener(`pointerenter`,e=>{e.pointerType===`mouse`&&i(!0)}),e.addEventListener(`pointerleave`,e=>{e.pointerType===`mouse`&&!r&&!n.contains(document.activeElement)&&a()}),t.addEventListener(`click`,()=>{r=!r,i(r)}),e.addEventListener(`focusout`,t=>{e.contains(t.relatedTarget)||a()}),e.addEventListener(`keydown`,e=>{if(e.key===`Escape`)e.preventDefault(),a(),t.focus();else if(e.target===t&&(e.key===`ArrowDown`||e.key===`ArrowUp`)){e.preventDefault(),i(!0);let t=o();(e.key===`ArrowDown`?t[0]:t[t.length-1])?.focus()}}),n.addEventListener(`click`,e=>{e.target.closest(`a[href]`)&&a()}),document.addEventListener(`click`,t=>{e.contains(t.target)||a()})});var r=document.getElementById(`lang-switch`);r?.addEventListener(`change`,()=>{let e=new URL(r.value,location.origin),t=document.querySelector(`[data-general="true"]`);if(t){let n=t.querySelector(`[name="interest"]`);n&&Array.from(n.options).some(e=>e.value===n.value)&&e.searchParams.set(`interest`,n.value);let r=t.querySelector(`[name="source_page"]`),i=JSON.parse(t.dataset.config||`{}`);r&&i.sources?.some(e=>e.path===r.value)&&e.searchParams.set(`from`,r.value),e.hash=`contact-form`}window.location.href=e.href});var i=n;if(i){let e=!1;window.addEventListener(`scroll`,()=>{e||(e=!0,requestAnimationFrame(()=>{i.classList.toggle(`is-scrolled`,window.scrollY>8),e=!1}))})}</script> <main id="main">  <article class="post" data-astro-cid-cgze3hqb> <div class="container narrow" data-astro-cid-cgze3hqb> <nav aria-label="Breadcrumb" class="breadcrumb" data-astro-cid-ezvlwyc3> <ol data-astro-cid-ezvlwyc3> <li data-astro-cid-ezvlwyc3> <a href="/" data-astro-cid-ezvlwyc3>Inici</a> </li><li data-astro-cid-ezvlwyc3> <a href="/blog/" data-astro-cid-ezvlwyc3>Blog</a> </li><li data-astro-cid-ezvlwyc3> <span aria-current="page" data-astro-cid-ezvlwyc3>Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control</span> </li> </ol> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://vbglabs.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://vbglabs.com/blog/"},{"@type":"ListItem","position":3,"name":"Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control","item":"https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/"}]}</script> <span class="post__category" data-astro-cid-cgze3hqb>Guia pràctica d&#39;IA</span> <h1 data-astro-cid-cgze3hqb>Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control</h1> <p class="post__meta" data-astro-cid-cgze3hqb> <span data-astro-cid-cgze3hqb>VBG Labs</span> <span aria-hidden="true" data-astro-cid-cgze3hqb>·</span> <time datetime="2026-12-07T00:00:00.000Z" data-astro-cid-cgze3hqb>7 de desembre del 2026</time> </p> <div class="prose" data-astro-cid-cgze3hqb> <p>Una automatització amb IA funciona quan produeix un resultat útil, amb un nivell d’error assumible, dins del temps i el cost previstos i amb les excepcions sota control. No n’hi ha prou que el model respongui bé en una demostració. Cal mesurar el procés complet: des de l’entrada fins a l’acció validada. Aquestes vuit mètriques permeten comparar el pilot amb la feina actual i decidir si convé ampliar-lo, corregir-lo o aturar-lo.</p>
+<h2 id="comença-pel-resultat-no-per-la-precisió-del-model">Comença pel resultat, no per la precisió del model</h2>
+<p>“El model encerta un 92%” diu molt poc si no sabem què s’ha avaluat. Potser resumeix bé, però omet una condició important; potser extreu correctament nou camps i falla just l’import; o potser genera un bon esborrany que després necessita quinze minuts de revisió.</p>
+<p>Defineix primer la unitat de treball: una consulta qualificada, una factura preparada per revisar, una resposta basada en documents o una cita proposada. Després fixa què significa que el cas està complet i quins errors el fan inacceptable. La <a href="/blog/fitxa-proces-una-pagina-abans-automatitzar/">fitxa de procés d’una pàgina</a> ajuda a deixar clars entrada, resultat, responsable i excepcions.</p>
+<p>El març de 2026, el NIST va remarcar que les proves prèvies no substitueixen el seguiment en condicions reals: després del desplegament poden aparèixer entrades noves, comportaments no deterministes i conseqüències que no eren visibles al laboratori. Per això recomana <a href="https://www.nist.gov/publications/challenges-monitoring-deployed-ai-systems-center-ai-standards-and-innovation">monitorar el sistema desplegat</a>, no només el model.</p>
+<h2 id="prepara-un-conjunt-de-casos-abans-de-tocar-la-configuració">Prepara un conjunt de casos abans de tocar la configuració</h2>
+<p>Reuneix una mostra representativa de casos reals, anonimitzats quan calgui. Inclou entrades habituals, casos difícils, informació incompleta, formats inesperats i exemples fora d’abast. Reserva una part que no s’utilitzi per ajustar prompts o regles: serà el conjunt de prova.</p>
+<p>Cada cas ha de tenir:</p>
+<ul>
+<li>l’entrada original i el resultat esperat;</li>
+<li>els criteris que s’han de complir;</li>
+<li>els errors crítics i els tolerables;</li>
+<li>l’acció correcta quan falti informació;</li>
+<li>el temps i l’esforç humans actuals.</li>
+</ul>
+<p>La documentació de Google sobre avaluació d’IA generativa diferencia mètriques deterministes, útils quan existeix una resposta exacta, i rúbriques, adequades per valorar aspectes com la qualitat o el seguiment d’instruccions. També tracta la <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval">fonamentació respecte d’una font</a> com una mètrica específica. No cal utilitzar aquella plataforma per aplicar el principi: cada criteri ha de tenir una manera observable de passar o fallar.</p>
+<h2 id="les-8-mètriques-que-convé-seguir">Les 8 mètriques que convé seguir</h2>
+<h3 id="1-percentatge-de-casos-completats-correctament">1. Percentatge de casos completats correctament</h3>
+<p>És la mètrica principal: casos que arriben al resultat útil dividits pels casos processats. “Completat” no significa que el model hagi retornat text o JSON. Significa que la sortida compleix els criteris del procés i pot avançar.</p>
+<p>Separa el resultat per tipus de cas, canal, idioma, proveïdor o format. Una mitjana global pot ocultar que l’automatització funciona amb formularis web però falla amb correus lliures, o que tracta bé factures digitals però no escanejos.</p>
+<h3 id="2-taxa-derrors-crítics">2. Taxa d’errors crítics</h3>
+<p>No tots els errors tenen el mateix impacte. Una frase poc elegant no equival a enviar un missatge al destinatari incorrecte, inventar una dada contractual o associar un import a un proveïdor equivocat.</p>
+<p>Classifica els errors abans de provar:</p>
+<ul>
+<li><strong>crític:</strong> pot causar una acció incorrecta, exposició de dades o perjudici a una persona;</li>
+<li><strong>major:</strong> impedeix completar el cas o exigeix refer bona part de la feina;</li>
+<li><strong>menor:</strong> es corregeix ràpidament sense afectar la decisió.</li>
+</ul>
+<p>Mesura cada categoria per separat. Un únic error crític pot justificar mantenir l’aprovació humana encara que la mitjana de qualitat sigui alta.</p>
+<h3 id="3-abstenció-i-derivació-correctes">3. Abstenció i derivació correctes</h3>
+<p>Una bona automatització no ha de resoldre tots els casos. Ha de saber quan no té prou informació, quan el cas queda fora d’abast i qui l’ha de revisar.</p>
+<p>Compta quatre resultats: resolt correctament, derivat correctament, resolt quan s’hauria d’haver derivat i derivat sense necessitat. Els dos últims revelen riscos diferents: excés de confiança i excés de prudència. La <a href="/blog/checklist-proves-assistent-ia-abans-produccio/">checklist de proves d’un assistent d’IA</a> inclou casos per comprovar abstenció, permisos, fonts i recuperació davant de fallades.</p>
+<h3 id="4-revisió-i-correcció-humana">4. Revisió i correcció humana</h3>
+<p>Registra quants casos necessiten revisió, quant dura i què es modifica. “Amb humà al circuit” no és una mètrica: cal saber si la persona només confirma una evidència clara o reconstrueix la resposta.</p>
+<p>Pots separar:</p>
+<ul>
+<li>aprovació sense canvis;</li>
+<li>correcció menor;</li>
+<li>correcció substancial;</li>
+<li>rebuig o reprocessament.</li>
+</ul>
+<p>Si el percentatge d’aprovació puja però el temps de revisió no baixa, potser la interfície mostra poca evidència o obliga a comprovar massa pantalles.</p>
+<h3 id="5-evidència-i-fonamentació">5. Evidència i fonamentació</h3>
+<p>Per a extracció documental o RAG, mesura si cada afirmació o camp important queda vinculat a una font correcta. No valoris només si la resposta “sona bé”. Comprova si cita el document adequat, si el fragment realment sosté la conclusió i si evita respondre quan la font no ho permet.</p>
+<p>El <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">perfil de riscos d’IA generativa del NIST</a> recomana revisar fonts i citacions tant abans del desplegament com durant el seguiment. Conserva la versió de la font, perquè una base de coneixement també canvia.</p>
+<h3 id="6-temps-total-fins-al-resultat-útil">6. Temps total fins al resultat útil</h3>
+<p>Mesura des que entra el cas fins que queda preparat, revisat o enviat. Inclou cues, reintents, espera d’integracions i revisió humana. La latència del model és només una part.</p>
+<p>Compara la mediana i els casos lents amb la situació anterior. Una automatització que processa en segons però deixa excepcions dos dies en una cua no ha millorat el temps de resposta real.</p>
+<h3 id="7-cost-per-cas-útil">7. Cost per cas útil</h3>
+<p>Suma consum del model, altres API, infraestructura, llicències, supervisió, correcció i manteniment. Divideix-ho pels casos que acaben amb un resultat vàlid, no per totes les crides realitzades.</p>
+<p>Inclou reintents i casos fallits. La <a href="/blog/calculadora-cost-automatitzacio-ia-cas/">calculadora de cost per cas d’una automatització amb IA</a> permet comparar escenaris de volum baix, esperat i alt. El cost per token és una entrada; el cost per resultat és la decisió de negoci.</p>
+<h3 id="8-fiabilitat-operativa-i-canvi">8. Fiabilitat operativa i canvi</h3>
+<p>Registra errors de connexió, cues bloquejades, duplicats, límits de consum, temps d’inactivitat i canvis de versió. Separa els errors del model dels errors del flux. Si un proveïdor no respon, el sistema ha de conservar el cas i reprendre’l sense duplicar accions.</p>
+<p>Compara periòdicament les mètriques per tipus d’entrada. Una baixada pot venir d’un model nou, un prompt, un canvi a la font documental o una nova manera de treballar dels usuaris. Sense versions i registres, totes aquestes causes semblen “la IA avui va pitjor”.</p>
+<h2 id="un-quadre-de-comandament-petit-és-suficient">Un quadre de comandament petit és suficient</h2>
+<p>No cal començar amb una plataforma complexa. Per a cada setmana o mes, una taula pot mostrar:</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th style="text-align: right">Resultat</th>
+<th style="text-align: right">Llindar</th>
+<th>Tendència</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casos completats</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Errors crítics</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivacions correctes</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Minuts de revisió</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Casos amb evidència vàlida</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Temps total</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cost per cas útil</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Errors operatius</td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Els llindars s’han d’acordar abans del pilot. Evita ajustar-los després per fer que el resultat sembli acceptable. Defineix també qui rep l’alerta, qui pot aturar el flux i quina condició permet ampliar-lo.</p>
+<h2 id="com-decidir-si-samplia-es-corregeix-o-satura">Com decidir si s’amplia, es corregeix o s’atura</h2>
+<p>Amplia només si el conjunt de prova i els casos reals mantenen els errors crítics dins del límit, la revisió és assumible i el cost per resultat té sentit. Corregeix quan el problema està concentrat en una categoria, una font o una regla. Atura o redissenya quan ningú pot definir el resultat correcte, les excepcions no tenen responsable o l’estalvi depèn d’ignorar el temps de revisió.</p>
+<p>No cal convertir cada criteri en una sola puntuació. Un 90% global pot ser excel·lent per preparar esborranys interns i inacceptable per executar accions irreversibles. El risc de l’acció determina el llindar i el nivell d’aprovació.</p>
+<p>Si vols convertir un procés concret en un pilot mesurable, la <a href="/consultoria/">consultoria d’IA</a> de VBG Labs pot definir casos de prova, mètriques, llindars i cost complet. Quan el resultat ja està validat, una <a href="/automatitzacions/">automatització amb IA</a> pot incorporar registres, revisió humana, alertes i mecanismes de parada des del disseny.</p>
+<h2 id="referències-tècniques">Referències tècniques</h2>
+<ul>
+<li><a href="https://www.nist.gov/publications/challenges-monitoring-deployed-ai-systems-center-ai-standards-and-innovation">NIST: Challenges to the monitoring of deployed AI systems, 6 de març de 2026</a>.</li>
+<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST: Artificial Intelligence Risk Management Framework — Generative AI Profile</a>.</li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval">Google Cloud: Define your evaluation metrics</a>.</li>
+</ul>
+ </div> </div> </article> <section class="section section--tight bg-alt" data-astro-cid-cgze3hqb> <div class="container" data-astro-cid-cgze3hqb> <h2 class="related-title" data-astro-cid-cgze3hqb>També et pot interessar</h2> <div class="related-grid" data-astro-cid-cgze3hqb> <a href="/blog/calculadora-cost-automatitzacio-ia-cas/" class="blog-card" data-reveal data-astro-cid-vqljwchw> <span class="blog-card__category" data-astro-cid-vqljwchw>Costos i retorn de la IA</span> <h3 data-astro-cid-vqljwchw="true">Quant costa una automatització amb IA? Calculadora de cost per cas</h3> <p data-astro-cid-vqljwchw>Calcula el cost real d&#39;una automatització amb IA incloent model, integracions, excepcions, revisió humana, manteniment i retorn de la inversió.</p> <span class="blog-card__meta" data-astro-cid-vqljwchw> <time data-astro-cid-vqljwchw>6 de novembre del 2026</time> <span class="blog-card__read" data-astro-cid-vqljwchw>Llegir →</span> </span> </a><a href="/blog/checklist-encarregar-automatitzacio-ia-pressupost/" class="blog-card" data-reveal data-astro-cid-vqljwchw> <span class="blog-card__category" data-astro-cid-vqljwchw>Checklist d&#39;automatització amb IA</span> <h3 data-astro-cid-vqljwchw="true">Checklist per encarregar una automatització amb IA abans de demanar pressupost</h3> <p data-astro-cid-vqljwchw>Què ha de definir una pime per comparar propostes d&#39;automatització amb IA: procés, dades, permisos, proves, costos i manteniment.</p> <span class="blog-card__meta" data-astro-cid-vqljwchw> <time data-astro-cid-vqljwchw>4 de desembre del 2026</time> <span class="blog-card__read" data-astro-cid-vqljwchw>Llegir →</span> </span> </a> </div> </div> </section><section class="cta-band cta-band--dark" data-astro-cid-hwvj6ntz> <div class="container cta-band__inner" data-reveal data-astro-cid-hwvj6ntz>  <h2 data-astro-cid-hwvj6ntz>Troba un punt de partida per aplicar IA</h2> <p class="lede" data-astro-cid-hwvj6ntz>Primer et responem per correu. Si cal, acordem una reunió breu per entendre millor el cas.</p> <div class="cta-band__actions" data-astro-cid-hwvj6ntz> <a href="/contacte/?interest=consulting&amp;from=%2Fblog%2Fmesurar-automatitzacio-ia-metriques-qualitat-cost%2F#contact-form" class="btn btn-primary" data-astro-cid-hwvj6ntz>Demanar orientació inicial</a>  </div> </div> </section> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Com mesurar una automatització amb IA: 8 mètriques de qualitat, cost i control","description":"Guia pràctica per saber si una automatització amb IA funciona: qualitat, errors crítics, abstenció, revisió humana, evidència, temps, cost i fiabilitat.","url":"https://vbglabs.com/blog/mesurar-automatitzacio-ia-metriques-qualitat-cost/","author":{"@type":"Organization","name":"VBG Labs"},"publisher":{"@id":"https://vbglabs.com/#organization"},"datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z"}</script>  </main> <footer class="footer" data-astro-cid-jo6i4kqk> <div class="container footer__grid" data-astro-cid-jo6i4kqk> <div class="footer__brand" data-astro-cid-jo6i4kqk> <a href="/" class="footer__logo" data-astro-cid-jo6i4kqk> <img src="/brand/vbg-isotype-white.webp" width="24" height="24" alt="" data-astro-cid-jo6i4kqk> <span data-astro-cid-jo6i4kqk>VBG<em data-astro-cid-jo6i4kqk>Labs</em></span> </a> <p class="footer__tagline" data-astro-cid-jo6i4kqk>Tecnologia pràctica perquè el teu negoci treballi millor.</p> <p class="footer__location" data-astro-cid-jo6i4kqk>Almenar, Lleida · Catalunya</p> </div> <div class="footer__col" data-astro-cid-jo6i4kqk> <h2 data-astro-cid-jo6i4kqk>Serveis</h2> <ul data-astro-cid-jo6i4kqk> <li data-astro-cid-jo6i4kqk><a href="/serveis/#solucions" data-astro-cid-jo6i4kqk>Solucions d’IA i automatització</a></li><li data-astro-cid-jo6i4kqk><a href="/serveis/#sectors" data-astro-cid-jo6i4kqk>Per tipus de negoci</a></li><li data-astro-cid-jo6i4kqk><a href="/automatitzacions/" data-astro-cid-jo6i4kqk>Automatitzacions</a></li><li data-astro-cid-jo6i4kqk><a href="/consultoria/" data-astro-cid-jo6i4kqk>Consultoria</a></li><li data-astro-cid-jo6i4kqk><a href="/formacio/" data-astro-cid-jo6i4kqk>Formació</a></li><li data-astro-cid-jo6i4kqk><a href="/vbg-facturacio/" data-astro-cid-jo6i4kqk>VBG Facturació</a></li> </ul> </div> <div class="footer__col" data-astro-cid-jo6i4kqk> <h2 data-astro-cid-jo6i4kqk>Empresa</h2> <ul data-astro-cid-jo6i4kqk> <li data-astro-cid-jo6i4kqk><a href="/sobre-vbglabs/" data-astro-cid-jo6i4kqk>Sobre VBG Labs</a></li><li data-astro-cid-jo6i4kqk><a href="/blog/" data-astro-cid-jo6i4kqk>Blog</a></li><li data-astro-cid-jo6i4kqk><a href="/preguntes-frequents/" data-astro-cid-jo6i4kqk>Preguntes freqüents</a></li><li data-astro-cid-jo6i4kqk><a href="/contacte/" data-astro-cid-jo6i4kqk>Contacte</a></li> </ul> </div> <div class="footer__col" data-astro-cid-jo6i4kqk> <h2 data-astro-cid-jo6i4kqk>Contacte</h2> <ul data-astro-cid-jo6i4kqk> <li data-astro-cid-jo6i4kqk><a href="mailto:info@vbglabs.com" data-astro-cid-jo6i4kqk>info@vbglabs.com</a></li>   </ul> </div> </div> <div class="container footer__bottom" data-astro-cid-jo6i4kqk> <p data-astro-cid-jo6i4kqk>&copy; 2026 VBG Labs. Tots els drets reservats.</p> <nav aria-label="Legal" class="footer__legal" data-astro-cid-jo6i4kqk> <a href="/avis-legal/" data-astro-cid-jo6i4kqk>Avís legal</a> <a href="/politica-privacitat/" data-astro-cid-jo6i4kqk>Privacitat</a> <a href="/politica-cookies/" data-astro-cid-jo6i4kqk>Cookies</a> <button type="button" data-cookie-settings data-astro-cid-jo6i4kqk> Configurar cookies </button> </nav> </div> </footer> <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description" hidden data-analytics-enabled="1" data-astro-cid-hq3mgpmn> <div class="cookie-banner__inner container" data-astro-cid-hq3mgpmn> <div class="cookie-banner__copy" data-astro-cid-hq3mgpmn> <p class="cookie-banner__title" id="cookie-banner-title" data-astro-cid-hq3mgpmn>Tu decideixes sobre les cookies</p> <p id="cookie-banner-description" data-astro-cid-hq3mgpmn>Fem servir emmagatzematge essencial i, només si ho acceptes, Google Analytics per entendre com s&#39;utilitza el web i millorar-lo. No utilitzem cookies publicitàries. <a href="/politica-cookies/" data-astro-cid-hq3mgpmn>Més informació</a></p> </div> <div class="cookie-banner__actions" data-astro-cid-hq3mgpmn> <button type="button" id="cookie-reject" class="btn cookie-banner__choice" data-astro-cid-hq3mgpmn>Rebutjar</button> <button type="button" id="cookie-accept" class="btn cookie-banner__choice cookie-banner__choice--accept" data-astro-cid-hq3mgpmn>Acceptar</button> </div> </div> </div> <script>(function(){const analyticsEnabled = true;
+const consentKey = "vbg-cookie-consent";
+const consentVersion = 1;
+const consentMaxAgeMs = 63072000000;
+
+  (() => {
+    const banner = document.getElementById('cookie-banner');
+    const acceptButton = document.getElementById('cookie-accept');
+    const rejectButton = document.getElementById('cookie-reject');
+
+    function readConsent() {
+      try {
+        const raw = localStorage.getItem(consentKey);
+        if (!raw) return null;
+
+        const consent = JSON.parse(raw);
+        const validDecision = consent.analytics === 'granted' || consent.analytics === 'denied';
+        const validVersion = consent.version === consentVersion;
+        const validDate = Number.isFinite(consent.updatedAt) && Date.now() - consent.updatedAt <= consentMaxAgeMs;
+
+        if (!validDecision || !validVersion || !validDate) {
+          localStorage.removeItem(consentKey);
+          return null;
+        }
+
+        return consent.analytics;
+      } catch {
+        return null;
+      }
+    }
+
+    function showBanner() {
+      if (banner instanceof HTMLElement && analyticsEnabled) banner.hidden = false;
+    }
+
+    function saveConsent(granted) {
+      try {
+        localStorage.setItem(consentKey, JSON.stringify({
+          version: consentVersion,
+          analytics: granted ? 'granted' : 'denied',
+          updatedAt: Date.now(),
+        }));
+      } catch {
+        // The choice still applies to this page when storage is unavailable.
+      }
+
+      window.dispatchEvent(new CustomEvent('vbg:consent-change', {
+        detail: { analytics: granted },
+      }));
+      if (banner instanceof HTMLElement) banner.hidden = true;
+    }
+
+    try {
+      // The previous acknowledgement did not represent analytics consent.
+      localStorage.removeItem('vbg-cookie-ack');
+    } catch {
+      // Ignore unavailable storage and show the consent controls.
+    }
+
+    if (!readConsent()) showBanner();
+
+    acceptButton?.addEventListener('click', () => saveConsent(true));
+    rejectButton?.addEventListener('click', () => saveConsent(false));
+    document.querySelectorAll('[data-cookie-settings]').forEach((control) => {
+      control.addEventListener('click', () => {
+        showBanner();
+        if (rejectButton instanceof HTMLButtonElement) rejectButton.focus();
+      });
+    });
+  })();
+})();</script> <script type="module">if(`IntersectionObserver`in window){document.documentElement.classList.add(`reveal-ready`);let e=new IntersectionObserver(e=>{for(let t of e)t.target.classList.toggle(`is-in`,t.isIntersecting)},{rootMargin:`0px 0px -10% 0px`,threshold:.1});document.querySelectorAll(`[data-reveal]`).forEach(t=>e.observe(t))}</script></body> </html>
