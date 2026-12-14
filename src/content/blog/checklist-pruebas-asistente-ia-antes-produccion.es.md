@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "ai-assistant-testing-checklist-before-production"
 category: "Automatización con IA"
 date: 2026-11-13
-relatedSlugs: ["rag-pymes-asistente-ia-documentos", "agentes-ia-pymes-actuar-herramientas", "ia-o-reglas-matriz-decidir-automatizacion", "alfabetizacion-ia-empresas-que-documentar", "eurobarometro-ia-pymes-pasar-piloto-proceso-fiable"]
+relatedSlugs: ["automatizar-actas-reuniones-ia-transcripcion-tareas-revisables", "rag-pymes-asistente-ia-documentos", "agentes-ia-pymes-actuar-herramientas", "ia-o-reglas-matriz-decidir-automatizacion", "alfabetizacion-ia-empresas-que-documentar", "eurobarometro-ia-pymes-pasar-piloto-proceso-fiable"]
 ---
 
 Una demo puede responder bien a cinco preguntas preparadas y fallar el primer día de trabajo real. Antes de poner un asistente de IA en producción, no basta con comprobar si “responde bien”. Hay que verificar que utiliza la fuente correcta, respeta los permisos, sabe abstenerse, solicita aprobación antes de actuar y deja cada caso en un estado seguro cuando falla una integración. Esta checklist de 20 pruebas convierte una impresión subjetiva en una decisión de despliegue documentada.

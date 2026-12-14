@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "ai-assistant-testing-checklist-before-production"
 category: "AI automation"
 date: 2026-11-13
-relatedSlugs: ["rag-small-business-ai-assistant-documents", "ai-agents-small-business-act-across-tools", "ai-or-rules-automation-decision-matrix", "ai-literacy-businesses-what-to-document", "eurobarometer-ai-smes-pilot-reliable-process"]
+relatedSlugs: ["automate-meeting-minutes-ai-transcript-reviewable-actions", "rag-small-business-ai-assistant-documents", "ai-agents-small-business-act-across-tools", "ai-or-rules-automation-decision-matrix", "ai-literacy-businesses-what-to-document", "eurobarometer-ai-smes-pilot-reliable-process"]
 ---
 
 A demo can answer five prepared questions correctly and still fail on its first day of real work. Before an AI assistant goes into production, test more than whether it “gives good answers”. It must use the right source, respect permissions, know when to abstain, request approval before acting and leave every case in a safe state when an integration fails. This 20-test checklist turns a subjective impression into a documented deployment decision.
