@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "ai-voice-bots-small-business-pilot"
 category: "Bots de veu i automatització amb IA"
 date: 2026-11-09
-relatedSlugs: ["agents-ia-pimes-actuar-eines", "ia-o-regles-matriu-decidir-automatitzacio", "calculadora-cost-automatitzacio-ia-cas", "alfabetitzacio-ia-empreses-que-documentar"]
+relatedSlugs: ["agents-ia-pimes-actuar-eines", "ia-o-regles-matriu-decidir-automatitzacio", "calculadora-cost-automatitzacio-ia-cas", "alfabetitzacio-ia-empreses-que-documentar", "transparencia-ia-pimes-article-50-desembre"]
 ---
 
 Un bot de veu amb IA pot atendre una trucada, entendre el motiu, consultar informació autoritzada, recollir dades i derivar el cas amb context. Perquè sigui útil en una pime, però, no ha d'intentar substituir tota l'atenció telefònica. El millor primer pilot resol **una finalitat concreta**, informa des del principi que és un sistema d'IA, limita les accions que pot executar i ofereix una sortida clara cap a una persona.

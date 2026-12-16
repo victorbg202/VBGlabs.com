@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "ai-voice-bots-small-business-pilot"
 category: "AI voice bots and automation"
 date: 2026-11-09
-relatedSlugs: ["ai-agents-small-business-act-across-tools", "ai-or-rules-automation-decision-matrix", "ai-automation-cost-per-case-calculator", "ai-literacy-businesses-what-to-document"]
+relatedSlugs: ["ai-agents-small-business-act-across-tools", "ai-or-rules-automation-decision-matrix", "ai-automation-cost-per-case-calculator", "ai-literacy-businesses-what-to-document", "ai-transparency-small-business-article-50-december"]
 ---
 
 An AI voice bot can answer a call, understand why the person is calling, consult approved information, collect details and hand the case over with context. For a small business, however, it should not attempt to replace the entire phone service. The best first pilot handles **one specific outcome**, makes clear from the outset that it is an AI system, limits the actions it may take and provides an obvious route to a person.

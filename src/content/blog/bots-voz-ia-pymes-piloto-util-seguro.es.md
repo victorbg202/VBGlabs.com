@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "ai-voice-bots-small-business-pilot"
 category: "Bots de voz y automatización con IA"
 date: 2026-11-09
-relatedSlugs: ["agentes-ia-pymes-actuar-herramientas", "ia-o-reglas-matriz-decidir-automatizacion", "calculadora-coste-automatizacion-ia-caso", "alfabetizacion-ia-empresas-que-documentar"]
+relatedSlugs: ["agentes-ia-pymes-actuar-herramientas", "ia-o-reglas-matriz-decidir-automatizacion", "calculadora-coste-automatizacion-ia-caso", "alfabetizacion-ia-empresas-que-documentar", "transparencia-ia-pymes-articulo-50-diciembre"]
 ---
 
 Un bot de voz con IA puede atender una llamada, comprender el motivo, consultar información autorizada, recoger datos y derivar el caso con contexto. Para que resulte útil en una pyme, no debe intentar sustituir toda la atención telefónica. El mejor primer piloto resuelve **una finalidad concreta**, informa desde el principio de que es un sistema de IA, limita las acciones que puede ejecutar y ofrece una salida clara hacia una persona.
