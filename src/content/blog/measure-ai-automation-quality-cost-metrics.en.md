@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "measure-ai-automation-quality-cost-metrics"
 category: "Practical AI guide"
 date: 2026-12-07
-relatedSlugs: ["ai-assistant-testing-checklist-before-production", "ai-automation-cost-per-case-calculator", "ai-automation-vendor-checklist-before-quote", "ai-or-rules-automation-decision-matrix"]
+relatedSlugs: ["ai-assistant-testing-checklist-before-production", "ai-automation-cost-per-case-calculator", "ai-automation-vendor-checklist-before-quote", "ai-or-rules-automation-decision-matrix", "human-review-matrix-ai-automation-block-review-sample"]
 ---
 
 AI automation works when it produces a useful result, keeps errors within an acceptable limit, meets its time and cost targets, and routes exceptions correctly. A convincing model response in a demonstration is not enough. You need to measure the whole process, from the original input to the validated action. These eight metrics let a small business compare a pilot with its current workflow and decide whether to expand, correct or stop it.

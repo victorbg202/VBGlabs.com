@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "measure-ai-automation-quality-cost-metrics"
 category: "Guia pràctica d'IA"
 date: 2026-12-07
-relatedSlugs: ["checklist-proves-assistent-ia-abans-produccio", "calculadora-cost-automatitzacio-ia-cas", "checklist-encarregar-automatitzacio-ia-pressupost", "ia-o-regles-matriu-decidir-automatitzacio"]
+relatedSlugs: ["checklist-proves-assistent-ia-abans-produccio", "calculadora-cost-automatitzacio-ia-cas", "checklist-encarregar-automatitzacio-ia-pressupost", "ia-o-regles-matriu-decidir-automatitzacio", "matriu-revisio-humana-automatitzacions-ia-bloquejar-revisar-mostrejar"]
 ---
 
 Una automatització amb IA funciona quan produeix un resultat útil, amb un nivell d'error assumible, dins del temps i el cost previstos i amb les excepcions sota control. No n'hi ha prou que el model respongui bé en una demostració. Cal mesurar el procés complet: des de l'entrada fins a l'acció validada. Aquestes vuit mètriques permeten comparar el pilot amb la feina actual i decidir si convé ampliar-lo, corregir-lo o aturar-lo.

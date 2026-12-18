@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "ai-agent-permissions-matrix-read-propose-act"
 category: "AI agent tool"
 date: 2026-12-11
-relatedSlugs: ["ai-agents-small-business-act-across-tools", "ai-assistant-testing-checklist-before-production", "automating-shared-inbox-ai-worked-example", "ai-literacy-businesses-what-to-document"]
+relatedSlugs: ["ai-agents-small-business-act-across-tools", "ai-assistant-testing-checklist-before-production", "automating-shared-inbox-ai-worked-example", "ai-literacy-businesses-what-to-document", "human-review-matrix-ai-automation-block-review-sample"]
 ---
 
 An AI agent should not receive one broad permission to “access the tools”. A business needs to separate what it may retrieve, prepare, change and execute in front of customers or suppliers. This matrix defines autonomy action by action, combining data scope, impact, human approval, logging and recovery. A small business can use it to design a pilot, assess a proposal or constrain an agent that is already being tested.
