@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "ai-assistant-testing-checklist-before-production"
 category: "Automatització amb IA"
 date: 2026-11-13
-relatedSlugs: ["automatitzar-actes-reunions-ia-transcripcio-tasques-revisables", "rag-pimes-assistent-ia-documents", "agents-ia-pimes-actuar-eines", "ia-o-regles-matriu-decidir-automatitzacio", "alfabetitzacio-ia-empreses-que-documentar", "eurobarometre-ia-pimes-passar-pilot-proces-fiable"]
+relatedSlugs: ["automatitzar-actes-reunions-ia-transcripcio-tasques-revisables", "rag-pimes-assistent-ia-documents", "agents-ia-pimes-actuar-eines", "ia-o-regles-matriu-decidir-automatitzacio", "alfabetitzacio-ia-empreses-que-documentar", "eurobarometre-ia-pimes-passar-pilot-proces-fiable", "preparar-base-coneixement-assistent-ia-documents-metadades-versions"]
 ---
 
 Una demo pot respondre bé cinc preguntes preparades i fallar el primer dia de feina real. Abans de posar un assistent d'IA en producció, cal provar no només si “contesta bé”, sinó si utilitza la font correcta, respecta permisos, sap abstenir-se, demana aprovació abans d'actuar i deixa el cas en un estat segur quan una integració falla. Aquesta checklist de 20 proves converteix una impressió subjectiva en una decisió de desplegament documentada.
