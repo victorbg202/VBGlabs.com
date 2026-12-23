@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "ai-automation-human-review-matrix"
 category: "AI automation tool"
 date: 2026-12-18
-relatedSlugs: ["ai-agent-permissions-matrix-read-propose-act", "measure-ai-automation-quality-cost-metrics", "ai-assistant-testing-checklist-before-production", "automate-meeting-minutes-ai-transcript-reviewable-actions"]
+relatedSlugs: ["ai-agent-permissions-matrix-read-propose-act", "measure-ai-automation-quality-cost-metrics", "ai-assistant-testing-checklist-before-production", "automate-meeting-minutes-ai-transcript-reviewable-actions", "gemini-agent-google-workspace-business-small-business-review-enable"]
 ---
 
 Human review in an AI automation does not have to be all or nothing. Assign each output or action to one of four modes: **block until approved**, **review only on exception**, **sample periodically**, or **execute automatically**. The right mode depends on the harm an error could cause, whether the action is reversible, what evidence is available and how easily problems can be detected. This matrix helps a small business make that decision case by case, with a named owner and a stop condition.

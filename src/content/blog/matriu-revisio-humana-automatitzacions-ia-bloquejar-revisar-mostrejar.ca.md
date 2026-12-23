@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "ai-automation-human-review-matrix"
 category: "Eina d'automatització amb IA"
 date: 2026-12-18
-relatedSlugs: ["matriu-permisos-agents-ia-llegir-proposar-executar", "mesurar-automatitzacio-ia-metriques-qualitat-cost", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-actes-reunions-ia-transcripcio-tasques-revisables"]
+relatedSlugs: ["matriu-permisos-agents-ia-llegir-proposar-executar", "mesurar-automatitzacio-ia-metriques-qualitat-cost", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-actes-reunions-ia-transcripcio-tasques-revisables", "agent-gemini-google-workspace-business-pimes-revisar-activar"]
 ---
 
 La revisió humana d'una automatització amb IA no ha de ser “tot o res”. Assigna cada sortida o acció a un de quatre modes: **bloqueig amb aprovació obligatòria**, **revisió només quan hi ha una excepció**, **mostreig periòdic** o **execució automàtica**. La decisió depèn de l'impacte d'un error, la reversibilitat, l'evidència disponible i la capacitat de detectar problemes. Aquesta matriu ajuda una pime a decidir-ho per cas, amb un responsable i un criteri d'aturada.

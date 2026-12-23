@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "ai-agent-permissions-matrix-read-propose-act"
 category: "Eina per a agents d'IA"
 date: 2026-12-11
-relatedSlugs: ["agents-ia-pimes-actuar-eines", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-bustia-compartida-ia-cas-practic", "alfabetitzacio-ia-empreses-que-documentar", "matriu-revisio-humana-automatitzacions-ia-bloquejar-revisar-mostrejar"]
+relatedSlugs: ["agents-ia-pimes-actuar-eines", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-bustia-compartida-ia-cas-practic", "alfabetitzacio-ia-empreses-que-documentar", "matriu-revisio-humana-automatitzacions-ia-bloquejar-revisar-mostrejar", "agent-gemini-google-workspace-business-pimes-revisar-activar"]
 ---
 
 Un agent d'IA no hauria de rebre un únic permís genèric per “accedir a les eines”. Cal separar què pot consultar, què pot preparar, què pot modificar i què pot executar davant de tercers. Aquesta matriu permet definir l'autonomia per acció, no per producte: combina dades, impacte, aprovació humana, registre i recuperació. El resultat és un mapa de permisos que una pime pot utilitzar per dissenyar un pilot, revisar una proposta o limitar un agent que ja està en proves.

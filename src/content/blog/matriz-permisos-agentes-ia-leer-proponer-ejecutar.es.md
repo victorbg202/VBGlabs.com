@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "ai-agent-permissions-matrix-read-propose-act"
 category: "Herramienta para agentes de IA"
 date: 2026-12-11
-relatedSlugs: ["agentes-ia-pymes-actuar-herramientas", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-buzon-compartido-ia-caso-practico", "alfabetizacion-ia-empresas-que-documentar", "matriz-revision-humana-automatizaciones-ia-bloquear-revisar-muestrear"]
+relatedSlugs: ["agentes-ia-pymes-actuar-herramientas", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-buzon-compartido-ia-caso-practico", "alfabetizacion-ia-empresas-que-documentar", "matriz-revision-humana-automatizaciones-ia-bloquear-revisar-muestrear", "agente-gemini-google-workspace-business-pymes-revisar-activar"]
 ---
 
 Un agente de IA no debería recibir un permiso genérico para «acceder a las herramientas». Hay que separar qué puede consultar, qué puede preparar, qué puede modificar y qué puede ejecutar ante terceros. Esta matriz define la autonomía acción por acción, combinando datos, impacto, aprobación humana, registro y recuperación. Una pyme puede utilizarla para diseñar un piloto, revisar una propuesta o limitar un agente que ya está en pruebas.

@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "ai-automation-human-review-matrix"
 category: "Herramienta de automatización con IA"
 date: 2026-12-18
-relatedSlugs: ["matriz-permisos-agentes-ia-leer-proponer-ejecutar", "medir-automatizacion-ia-metricas-calidad-coste", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-actas-reuniones-ia-transcripcion-tareas-revisables"]
+relatedSlugs: ["matriz-permisos-agentes-ia-leer-proponer-ejecutar", "medir-automatizacion-ia-metricas-calidad-coste", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-actas-reuniones-ia-transcripcion-tareas-revisables", "agente-gemini-google-workspace-business-pymes-revisar-activar"]
 ---
 
 La revisión humana de una automatización con IA no tiene por qué ser “todo o nada”. Asigna cada salida o acción a uno de cuatro modos: **bloqueo con aprobación obligatoria**, **revisión solo cuando existe una excepción**, **muestreo periódico** o **ejecución automática**. La decisión depende del impacto de un error, la reversibilidad, la evidencia disponible y la capacidad para detectar problemas. Esta matriz ayuda a una pyme a decidirlo caso por caso, con responsable y criterio de parada.
