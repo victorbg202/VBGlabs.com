@@ -6,7 +6,7 @@ lang: "ca"
 translationGroup: "ai-document-data-extraction-small-business-guide"
 category: "Guia pràctica d'IA"
 date: 2026-11-30
-relatedSlugs: ["automatitzar-factures-rebudes-ia-revisio-humana", "ia-o-regles-matriu-decidir-automatitzacio", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-bustia-compartida-ia-cas-practic", "calculadora-cost-automatitzacio-ia-cas"]
+relatedSlugs: ["albarans-excel-ia-cas-practic", "automatitzar-factures-rebudes-ia-revisio-humana", "ia-o-regles-matriu-decidir-automatitzacio", "checklist-proves-assistent-ia-abans-produccio", "automatitzar-bustia-compartida-ia-cas-practic", "calculadora-cost-automatitzacio-ia-cas"]
 ---
 
 L'extracció de dades de documents amb IA permet transformar PDF, imatges escanejades i formularis variables en camps estructurats que una empresa pot revisar i utilitzar. Un sistema fiable no es limita a “llegir el document”: classifica el tipus, extreu només les dades necessàries, conserva l'evidència, aplica regles exactes i envia les excepcions a una persona. La IA interpreta; les regles validen; l'equip decideix què pot avançar.

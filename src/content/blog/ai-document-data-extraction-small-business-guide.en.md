@@ -6,7 +6,7 @@ lang: "en"
 translationGroup: "ai-document-data-extraction-small-business-guide"
 category: "Practical AI guide"
 date: 2026-11-30
-relatedSlugs: ["automate-incoming-invoices-ai-human-review", "ai-or-rules-automation-decision-matrix", "ai-assistant-testing-checklist-before-production", "automating-shared-inbox-ai-worked-example", "ai-automation-cost-per-case-calculator"]
+relatedSlugs: ["ai-delivery-notes-to-excel-worked-example", "automate-incoming-invoices-ai-human-review", "ai-or-rules-automation-decision-matrix", "ai-assistant-testing-checklist-before-production", "automating-shared-inbox-ai-worked-example", "ai-automation-cost-per-case-calculator"]
 ---
 
 AI document data extraction turns variable PDFs, scans and forms into structured fields that a business can review and use. A dependable workflow does more than read text: it identifies the document type, extracts only the required data, retains source evidence, runs deterministic checks and sends exceptions to a person. AI interprets the document; rules validate the proposal; the team controls what happens next.

@@ -6,7 +6,7 @@ lang: "es"
 translationGroup: "ai-document-data-extraction-small-business-guide"
 category: "Guía práctica de IA"
 date: 2026-11-30
-relatedSlugs: ["automatizar-facturas-recibidas-ia-revision-humana", "ia-o-reglas-matriz-decidir-automatizacion", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-buzon-compartido-ia-caso-practico", "calculadora-coste-automatizacion-ia-caso"]
+relatedSlugs: ["albaranes-excel-ia-caso-practico", "automatizar-facturas-recibidas-ia-revision-humana", "ia-o-reglas-matriz-decidir-automatizacion", "checklist-pruebas-asistente-ia-antes-produccion", "automatizar-buzon-compartido-ia-caso-practico", "calculadora-coste-automatizacion-ia-caso"]
 ---
 
 La extracción de datos de documentos con IA convierte PDF, imágenes escaneadas y formularios variables en campos estructurados que la empresa puede revisar y utilizar. Un flujo fiable no se limita a “leer” el archivo: identifica el tipo de documento, extrae solo la información necesaria, conserva la evidencia, aplica reglas exactas y deriva las excepciones a una persona. La IA interpreta; las reglas comprueban; el equipo controla el siguiente paso.
