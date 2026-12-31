@@ -1,32 +1,32 @@
 ---
 title: "Spain's B2B e-invoicing and VERI*FACTU: new dates and what is confirmed"
-description: "An order published on 5 October starts Spain's B2B e-invoicing timetable. We separate the dates in force from the announced VERI*FACTU delay."
+description: "Confirmed B2B e-invoicing timetable for Spain and new deadline for affected users to adapt invoicing software: before 6 October 2028."
 slug: "spain-b2b-e-invoicing-verifactu-new-dates"
 lang: "en"
 translationGroup: "spain-b2b-einvoicing-verifactu-dates-2026"
 category: "Invoicing"
 date: 2026-10-07
+updated: 2026-12-31
 relatedSlugs: ["manual-task-cost-automation-calculator"]
 ---
 
-Spain's business-to-business electronic invoicing regime now has a firm timetable. Order HAC/1028/2026 was published in the Official State Gazette on 5 October and entered into force on 6 October. That starts the countdown: 6 October 2027 for businesses and professionals with annual turnover above €8 million, and 6 October 2028 for everyone else in scope.
+Spain's business-to-business electronic invoicing regime now has a firm timetable. Order HAC/1028/2026 was published in the Official State Gazette on 5 October and entered into force on 6 October. That starts the countdown: 6 October 2027 for businesses and professionals whose volume of operations for VAT purposes exceeded €8 million in the previous calendar year, and 6 October 2028 for everyone else in scope.
 
-On the same day, the Ministry of Finance announced that it **plans** to move the remaining computerised invoicing system requirements, commonly referred to as VERI*FACTU, to October 2028. The distinction matters. This is an official intention, but it is not yet the law in force: the relevant amendment still has to be approved and published.
+[Royal Decree-Law 43/2026](https://www.boe.es/eli/es/rdl/2026/11/24/43) took effect on 26 November 2026. It was ratified by Congress on 22 December, with the [resolution published in the Official State Gazette](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040) on 24 December. According to the Spanish Tax Agency, affected taxpayers must adapt their invoicing software **before 6 October 2028**.
 
-The practical answer is therefore twofold. The B2B timetable is confirmed; the new VERI*FACTU date remains planned. This article provides general operational information, not tax or legal advice for a particular business.
+The B2B e-invoicing timetable and the invoicing software adaptation deadline are separate requirements, both with confirmed dates. This article provides general operational information, not tax or legal advice for a particular business.
 
-## What changed this week
+## Confirmed timetable
 
 [Law 18/2022 on business creation and growth](https://www.boe.es/buscar/act.php?id=BOE-A-2022-15818) introduced mandatory e-invoicing between businesses and professionals in Spain. [Royal Decree 238/2026](https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295), published in March, provided the operating rules, but tied the transition periods to a further order governing the public e-invoicing service.
 
 That final piece has now been published. [Order HAC/1028/2026](https://www.boe.es/eli/es/o/2026/10/02/hac1028/con), published on 5 October 2026 and effective the following day, regulates the public platform and starts the statutory clock.
 
-| Topic | Position on 7 October 2026 | Reference date |
+| Topic | Status | Reference date |
 | --- | --- | --- |
-| B2B e-invoicing: turnover above €8m | Confirmed in the Official State Gazette | 6 October 2027 |
-| B2B e-invoicing: other businesses and professionals | Confirmed in the Official State Gazette | 6 October 2028 |
-| Invoicing software / VERI*FACTU adaptation | A future amendment has been announced | October 2028, not yet in force |
-| Currently published RRSIF deadlines | Remain the legal reference until the rules change | 1 January or 1 July 2027, depending on taxpayer type |
+| B2B issuance and receipt: volume of operations for VAT purposes above €8m | Confirmed in the Official State Gazette | 6 October 2027 |
+| B2B issuance and receipt: other businesses and professionals in scope | Confirmed in the Official State Gazette | 6 October 2028 |
+| Adaptation of invoicing software (RRSIF) for affected users | Extension in force and ratified | Before 6 October 2028 |
 
 ## B2B e-invoicing and VERI*FACTU are not the same project
 
@@ -40,28 +40,30 @@ A business may need to prepare for both. Replacing the program that issues invoi
 
 ## The B2B dates businesses can now plan around
 
-The transition period depends on the previous year's net turnover:
+The transition period depends on the volume of operations for VAT purposes in the previous calendar year:
 
 - **Above €8 million:** the obligation starts on 6 October 2027, twelve months after the order entered into force.
 - **Up to €8 million:** the obligation starts on 6 October 2028, twenty-four months after entry into force.
 
+[Reporting invoice and payment statuses](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) follows a separate timetable: from 6 October 2027 for those above the threshold, from 6 October 2028 for other legal persons and entities in scope, and from 6 October 2029 for other natural persons and entities subject to income attribution.
+
 For transactions in scope, issuers and recipients must be able to work through a private platform or the public service. If the recipient has not specified a private reception point, the public service becomes the default. Private platforms must send a faithful copy to the public infrastructure, as required by the royal decree and the order.
 
-There are exceptions, including certain simplified invoices. Before buying or configuring a tool, confirm the actual scope with your accountant or legal adviser and the software provider: transaction types, where recipients are established, turnover and every system involved.
+There are exceptions, including certain simplified invoices. Before buying or configuring a tool, confirm the actual scope with your accountant or legal adviser and the software provider: transaction types, where recipients are established, volume of operations and every system involved.
 
 ## Where VERI*FACTU stands today
 
-The Ministry of Finance's [information note dated 5 October 2026](https://www.hacienda.gob.es/sgt/gabsehacienda/nota-informativa-verifactu.pdf) says that the government plans to amend the rules so the outstanding obligations fall in October 2028. The stated aim is to align invoicing software and B2B e-invoicing timetables.
+Royal Decree-Law 43/2026 changes the deadline for adapting computerised invoicing systems. The [Spanish Tax Agency's information note](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html) confirms that affected users must adapt their systems to the RRSIF requirements before 6 October 2028. This replaces the earlier January and July 2027 deadlines for those users.
 
-Until that amendment is approved and published in the Official State Gazette, the [Spanish Tax Agency's current guidance](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html) still gives 1 January 2027 for Corporate Income Tax taxpayers and 1 July 2027 for other affected taxpayers.
+This deadline concerns the taxpayers using the affected systems; it does not determine the deadline for software producers and vendors, who have separate obligations.
 
-The announcement should inform planning, but it should not be treated as enacted legislation. Avoid both rushing into a purchase because of a deadline likely to move and freezing the entire project as if the delay were final. Ask the provider to distinguish what works today, what depends on an update and what would change if the October 2028 date is confirmed in the Gazette.
+The extension gives businesses more time to plan the transition, but does not remove the requirements. Ask the provider for a plan that distinguishes what works today, what depends on an update, and how the applicable deadline will be met.
 
 ## A practical plan that avoids doing the work twice
 
 1. **Map the issuing workflow.** Record which program creates the invoice, who reviews it, how it is sent and where its records are kept.
 2. **Separate sales and purchase invoices.** The processes are related, but their owners, data and tools are different.
-3. **Confirm scope using real data.** Check last year's turnover, invoice types and whether customers act as businesses or professionals established in Spain.
+3. **Confirm scope using real data.** Check the previous calendar year's volume of operations for VAT purposes, invoice types and whether customers act as businesses or professionals established in Spain.
 4. **Ask about both regimes.** The provider should explain RRSIF compliance and B2B e-invoicing connectivity separately.
 5. **Test formats and statuses.** Ask which structured formats it supports, how it receives acceptance or rejection and how payment is reported.
 6. **Keep a data exit route.** Define how invoices, records and statuses can be exported if you change platform.
@@ -79,5 +81,7 @@ If you need to separate these three areas — issuance, B2B exchange and receipt
 
 - [Order HAC/1028/2026 of 2 October](https://www.boe.es/eli/es/o/2026/10/02/hac1028/con), published in the Official State Gazette on 5 October 2026.
 - [Royal Decree 238/2026 of 25 March](https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295), implementing Spain's B2B e-invoicing regime.
-- [Information note on the planned VERI*FACTU extension](https://www.hacienda.gob.es/sgt/gabsehacienda/nota-informativa-verifactu.pdf), Ministry of Finance, 5 October 2026.
-- [Current adaptation dates published by the Spanish Tax Agency](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html), accessed 7 October 2026.
+- [Royal Decree-Law 43/2026 of 24 November](https://www.boe.es/eli/es/rdl/2026/11/24/43), in force since 26 November 2026.
+- [Ratification resolution of 22 December 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040), published in the Official State Gazette on 24 December 2026.
+- [Invoicing system adaptation deadline published by the Spanish Tax Agency](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html).
+- [B2B e-invoicing implementation timetable published by the Spanish Tax Agency](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html).
