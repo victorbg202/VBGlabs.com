@@ -1,32 +1,32 @@
 ---
 title: "Factura electrònica B2B i VERI*FACTU: noves dates i què està confirmat"
-description: "L'ordre publicada el 5 d'octubre activa el calendari de la factura electrònica B2B. Separem les dates vigents de la pròrroga de VERI*FACTU encara anunciada."
+description: "Calendari confirmat de facturació electrònica B2B i nou termini d’adaptació dels sistemes de facturació: abans del 6 d’octubre de 2028."
 slug: "factura-electronica-b2b-verifactu-noves-dates"
 lang: "ca"
 translationGroup: "spain-b2b-einvoicing-verifactu-dates-2026"
 category: "Facturació"
 date: 2026-10-07
+updated: 2026-12-31
 relatedSlugs: ["calcular-cost-tasca-manual-automatitzar"]
 ---
 
-La factura electrònica entre empreses ja té un calendari concret a Espanya. L'Ordre HAC/1028/2026, publicada al BOE el 5 d'octubre i en vigor des del dia 6, ha activat el còmput dels terminis: el 6 d'octubre de 2027 per a empreses i professionals amb una facturació anual superior a 8 milions d'euros, i el 6 d'octubre de 2028 per a la resta.
+La factura electrònica entre empreses ja té un calendari concret a Espanya. L'Ordre HAC/1028/2026, publicada al BOE el 5 d'octubre i en vigor des del dia 6, ha activat el còmput dels terminis: el 6 d'octubre de 2027 per a empreses i professionals amb un volum d'operacions a efectes d'IVA superior a 8 milions d'euros l'any natural anterior, i el 6 d'octubre de 2028 per a la resta d'empreses i professionals inclosos en l'obligació.
 
-El mateix 5 d'octubre, el Ministeri d'Hisenda va anunciar que **preveu** traslladar a l'octubre de 2028 les obligacions pendents dels sistemes informàtics de facturació, conegudes sovint com a VERI*FACTU. És una dada rellevant, però encara no és la norma vigent: falta aprovar i publicar la modificació corresponent.
+El [Reial decret llei 43/2026](https://www.boe.es/eli/es/rdl/2026/11/24/43) és vigent des del 26 de novembre de 2026. Va ser convalidat el 22 de desembre, amb [resolució publicada al BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040) el 24 de desembre. Segons l'Agència Tributària, els contribuents afectats han de tenir adaptats els sistemes informàtics de facturació **abans del 6 d'octubre de 2028**.
 
-Per tant, hi ha dues idees que convé retenir: el calendari B2B ja està confirmat i la nova data de VERI*FACTU és, ara com ara, una previsió oficial. Aquest article ofereix orientació general i no substitueix l'assessorament fiscal o jurídic aplicable a cada cas.
+El calendari de la factura electrònica B2B i el termini d'adaptació dels sistemes de facturació són dos requisits diferents, tots dos amb dates confirmades. Aquest article ofereix orientació general i no substitueix l'assessorament fiscal o jurídic aplicable a cada cas.
 
-## Què ha canviat aquesta setmana
+## Calendari confirmat
 
 La [Llei 18/2022, de creació i creixement d'empreses](https://www.boe.es/buscar/act.php?id=BOE-A-2022-15818) va introduir l'obligació de facturació electrònica entre empreses i professionals. El [Reial decret 238/2026](https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295), publicat el març, en va desenvolupar el funcionament, però vinculava els terminis a l'ordre que regula la solució pública.
 
 Aquesta peça ja existeix. L'[Ordre HAC/1028/2026](https://www.boe.es/eli/es/o/2026/10/02/hac1028/con), publicada el 5 d'octubre de 2026 i vigent des de l'endemà, regula la plataforma pública i posa en marxa el rellotge.
 
-| Assumpte | Situació el 7 d'octubre de 2026 | Data de referència |
+| Assumpte | Situació | Data de referència |
 | --- | --- | --- |
-| Factura electrònica B2B: facturació superior a 8 M€ | Confirmada al BOE | 6 d'octubre de 2027 |
-| Factura electrònica B2B: resta d'empreses i professionals | Confirmada al BOE | 6 d'octubre de 2028 |
-| Adaptació dels sistemes de facturació / VERI*FACTU | Hisenda ha anunciat una futura modificació | Octubre de 2028, encara no vigent |
-| Terminis RRSIF publicats actualment | Continuen sent la referència jurídica fins que canviï la norma | 1 de gener o 1 de juliol de 2027, segons el contribuent |
+| Emissió i recepció B2B: volum d'operacions a efectes d'IVA superior a 8 M€ | Confirmada al BOE | 6 d'octubre de 2027 |
+| Emissió i recepció B2B: resta d'empreses i professionals inclosos | Confirmada al BOE | 6 d'octubre de 2028 |
+| Adaptació dels sistemes de facturació (RRSIF) dels usuaris obligats | Pròrroga vigent i convalidada | Abans del 6 d'octubre de 2028 |
 
 ## Factura electrònica B2B i VERI*FACTU no són el mateix
 
@@ -40,28 +40,30 @@ Una empresa pot haver de preparar totes dues coses. Canviar el programa que emet
 
 ## Quines dates B2B ja es poden planificar
 
-El termini depèn de l'import net de la xifra de negocis de l'any anterior:
+El termini depèn del volum d'operacions a efectes d'IVA de l'any natural anterior:
 
 - **Més de 8 milions d'euros:** obligació a partir del 6 d'octubre de 2027, dotze mesos després de l'entrada en vigor de l'ordre.
 - **Fins a 8 milions d'euros:** obligació a partir del 6 d'octubre de 2028, vint-i-quatre mesos després.
 
+La [comunicació dels estats de les factures i dels pagaments](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) segueix un calendari propi: a partir del 6 d'octubre de 2027 per als qui superen el llindar, del 6 d'octubre de 2028 per a la resta de persones jurídiques i entitats incloses, i del 6 d'octubre de 2029 per a la resta de persones físiques i entitats en règim d'atribució de rendes.
+
 En les operacions incloses, emissor i receptor han de poder treballar amb una plataforma privada o amb la solució pública. Si el destinatari no ha identificat un punt privat de recepció, la solució pública actua com a punt per defecte. Quan s'utilitzen plataformes privades, aquestes han d'enviar una còpia fidel a la infraestructura pública, segons el reial decret i l'ordre.
 
-La norma preveu excepcions, entre altres casos per a determinades factures simplificades. Abans de comprar o configurar res, cal validar l'abast real amb l'assessoria i el proveïdor: tipus d'operacions, residència dels destinataris, volum i programes que intervenen.
+La norma preveu excepcions, entre altres casos per a determinades factures simplificades. Abans de comprar o configurar res, cal validar l'abast real amb l'assessoria i el proveïdor: tipus d'operacions, residència dels destinataris, volum d'operacions i programes que intervenen.
 
 ## Què passa ara amb VERI*FACTU
 
-La [nota informativa del Ministeri d'Hisenda del 5 d'octubre de 2026](https://www.hacienda.gob.es/sgt/gabsehacienda/nota-informativa-verifactu.pdf) diu que es preveu modificar la normativa per situar a l'octubre de 2028 les obligacions encara pendents. L'objectiu declarat és alinear el calendari dels sistemes de facturació amb el de la factura electrònica B2B.
+El Reial decret llei 43/2026 modifica el termini d'adaptació dels sistemes informàtics de facturació. La [nota informativa de l'Agència Tributària](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html) confirma que els usuaris obligats han de tenir els seus sistemes adaptats als requisits del RRSIF abans del 6 d'octubre de 2028. Aquest termini substitueix els anteriors de gener i juliol de 2027 per a aquests usuaris.
 
-Fins que aquesta modificació no s'aprovi i es publiqui al BOE, la [informació vigent de l'Agència Tributària](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html) continua indicant l'1 de gener de 2027 per als contribuents de l'impost sobre societats i l'1 de juliol de 2027 per a la resta.
+La data es refereix als contribuents que utilitzen els sistemes afectats; no determina el termini aplicable als productors i comercialitzadors de programari, que tenen obligacions pròpies.
 
-Això no significa que calgui ignorar l'anunci. Sí que convé evitar dos extrems: accelerar una compra només per por a una data que previsiblement canviarà, o aturar tot el projecte com si la pròrroga ja fos definitiva. Demana al proveïdor un pla que diferenciï què està operatiu, què depèn d'una actualització i què canviarà si el BOE confirma l'octubre de 2028.
+La pròrroga permet planificar la transició amb més marge, però no elimina els requisits. Demana al proveïdor un pla que diferenciï què està operatiu, què depèn d'una actualització i com es complirà el termini vigent.
 
 ## Un pla pràctic per no duplicar feina
 
 1. **Dibuixa el circuit d'emissió.** Anota quin programa crea la factura, qui la revisa, com s'envia i on queda registrada.
 2. **Separa factures emeses i rebudes.** Són processos relacionats, però tenen responsables, dades i eines diferents.
-3. **Confirma l'abast amb dades reals.** Revisa la facturació de l'any anterior, els tipus de factura i si els destinataris actuen com a empreses o professionals a Espanya.
+3. **Confirma l'abast amb dades reals.** Revisa el volum d'operacions a efectes d'IVA de l'any natural anterior, els tipus de factura i si els destinataris actuen com a empreses o professionals a Espanya.
 4. **Pregunta per les dues normatives.** El proveïdor ha d'explicar per separat el compliment del RRSIF i la connexió amb la factura electrònica B2B.
 5. **Comprova els formats i els estats.** Demana quins formats estructurats admet, com rep l'acceptació o el rebuig i com comunica el pagament.
 6. **Conserva una sortida de dades.** Defineix com exportar factures, registres i estats si canvies de plataforma.
@@ -79,5 +81,7 @@ Si necessites separar aquests tres fronts —emissió, intercanvi B2B i recepci�
 
 - [Ordre HAC/1028/2026, de 2 d'octubre](https://www.boe.es/eli/es/o/2026/10/02/hac1028/con), BOE de 5 d'octubre de 2026.
 - [Reial decret 238/2026, de 25 de març](https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295), desenvolupament de la factura electrònica B2B.
-- [Nota informativa sobre la previsió d'ampliació de VERI*FACTU](https://www.hacienda.gob.es/sgt/gabsehacienda/nota-informativa-verifactu.pdf), Ministeri d'Hisenda, 5 d'octubre de 2026.
-- [Terminis d'adaptació publicats per l'AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html), consultats el 7 d'octubre de 2026.
+- [Reial decret llei 43/2026, de 24 de novembre](https://www.boe.es/eli/es/rdl/2026/11/24/43), en vigor des del 26 de novembre de 2026.
+- [Resolució de convalidació del 22 de desembre de 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27040), BOE de 24 de desembre de 2026.
+- [Termini d'adaptació dels sistemes de facturació publicat per l'AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html).
+- [Calendari d'implantació de la factura electrònica B2B de l'AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html).
